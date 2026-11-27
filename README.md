@@ -1,5 +1,10 @@
 # savecmd
 
+[![PyPI](https://img.shields.io/pypi/v/savecmd.svg)](https://pypi.org/project/savecmd/)
+[![Python](https://img.shields.io/pypi/pyversions/savecmd.svg)](https://pypi.org/project/savecmd/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macOS-lightgrey.svg)
+
 Save shell commands you like and recall them later with a hotkey — from a
 small, searchable terminal picker, organized into groups.
 
@@ -17,18 +22,22 @@ to pop up a list, filter it, and drop the command straight onto your prompt.
 
 ## Install
 
-With [pipx](https://pipx.pypa.io) (recommended):
+With [pipx](https://pipx.pypa.io) (recommended — works on Linux and macOS):
 
 ```bash
 pipx install savecmd
 ```
 
-Or drop the single file on your `PATH`:
+Or, with no packaging at all, drop the single file on your `PATH`:
 
 ```bash
 curl -o ~/.local/bin/savecmd https://raw.githubusercontent.com/akgcybersec/savecmd/main/savecmd.py
 chmod +x ~/.local/bin/savecmd
 ```
+
+The `curl` one-liner works today; `pipx install savecmd` works once the package
+is published to PyPI. Snap, AUR and Homebrew recipes live in
+[`packaging/`](packaging/) — see [PUBLISHING.md](PUBLISHING.md).
 
 ## Set up the hotkeys
 
