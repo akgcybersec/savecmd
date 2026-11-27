@@ -1,0 +1,35 @@
+name: savecmd
+base: core22
+version: "1.0.0"
+summary: Save shell commands and recall them with a hotkey picker
+description: |
+  savecmd saves shell commands you like and lets you recall them from a small,
+  searchable terminal picker, organized into groups. Pipe a command into it (or
+  press a hotkey) to save it; press Ctrl-G to pop up a list, filter it, and drop
+  the command onto your prompt. Single file, standard library only.
+
+  After installing, enable the hotkeys by adding to ~/.zshrc (or ~/.bashrc):
+      eval "$(savecmd --init zsh)"
+
+grade: stable
+# Classic confinement: savecmd stores its data in ~/.savecmd (a dotfile dir,
+# which strict confinement's "home" interface cannot access) and integrates
+# with your interactive shell. Classic snaps need manual approval from the
+# Snap Store review team before they can be released publicly.
+confinement: classic
+
+apps:
+  savecmd:
+    command: bin/savecmd
+
+parts:
+  savecmd:
+    plugin: dump
+    source: .
+    organize:
+      savecmd.py: bin/savecmd
+    override-build: |
+      craftctl default
+      chmod +x $CRAFTCTL_PART_INSTALL/bin/savecmd 2>/dev/null || true
+    build-attributes:
+      - enable-patchelf
